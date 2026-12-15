@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  直播源里大量是 http:// 明文地址（尤其运营商组播转单播、内网 NAS、别人分享的源）。
+  Android 9 (API 28) 起默认禁止明文流量，OkHttp / Media3 会直接拒掉，
+  表现是「列表有台、点了黑屏」，而且电视和手机都会中招。
+  本应用只连用户自己填的地址，这里统一放开明文，保证同一个包两端都能播。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
