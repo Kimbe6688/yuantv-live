@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 元TV 图标：深底 + 一点暖黄 + 极简「元」字（两横 / 一撇 / 竖弯钩）。
+     纯矢量、不含文字资源，也不复用任何第三方的房子/电视轮廓。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <!-- 深底 -->
+    <path android:fillColor="#FF14171C"
+        android:pathData="M6,2h36a4,4 0,0 1,4 4v36a4,4 0,0 1,-4 4H6a4,4 0,0 1,-4 -4V6a4,4 0,0 1,4 -4z" />
+    <!-- 一点暖黄 -->
+    <path android:fillColor="#FFFFC24D"
+        android:pathData="M38,8a3.2,3.2 0,1 1,0 6.4a3.2,3.2 0,1 1,0 -6.4z" />
+    <!-- 「元」：上横 -->
+    <path android:fillColor="#FFF2F6FB" android:pathData="M14,15.5h20v2.6H14z" />
+    <!-- 「元」：下横 -->
+    <path android:fillColor="#FFF2F6FB" android:pathData="M10,22.5h28v2.8H10z" />
+    <!-- 「元」：撇 -->
+    <path android:fillColor="#FFF2F6FB" android:pathData="M21.4,25.3h3.2l-7.1,13h-3.6z" />
+    <!-- 「元」：竖弯钩 -->
+    <path android:fillColor="#FFF2F6FB" android:pathData="M27.4,25.3h3.2v10.9h6.6v3.1h-9.8z" />
+</vector>
