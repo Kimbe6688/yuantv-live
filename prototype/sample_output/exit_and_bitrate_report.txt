@@ -1,0 +1,38 @@
+元TV 0.6.1 · 返回键确认页 + 真实码率验证
+====================================================
+
+[1] 退出状态机：按返回不会直接把 App 关掉
+  全屏按返回                  → overlay=EXIT     focus=0 finished=False
+  再按返回（继续看）              → overlay=NONE     focus=0 finished=False
+  全屏按返回                  → overlay=EXIT     focus=0 finished=False
+  右键切到「退出」               → overlay=EXIT     focus=1 finished=False
+  左键切回「设置」               → overlay=EXIT     focus=0 finished=False
+  按 OK（默认设置）             → overlay=SETTINGS focus=0 finished=False
+  结论：两次全屏按返回都没有 finished=True，进的是设置页：True
+
+[2] 只有明确选「退出」才结束
+  返回 → 右键 → OK：finished=True, overlay=FINISH
+  默认焦点是「设置」：True（误按返回后连按 OK 不会关掉 App）
+
+[3] 退出页按数字键不跳台
+  overlay 仍为 EXIT，channel 未变，动作=吞掉
+
+[4] 真实码率：来自 AnalyticsListener 的 bytesLoaded，不是带宽估计
+  第 1 秒  收到   410.2 KB → 3.36 Mbps  · 累计 0.40 MB
+  第 2 秒  收到   419.9 KB → 3.44 Mbps  · 累计 0.81 MB
+  第 3 秒  收到    29.3 KB → 240 kbps   · 累计 0.84 MB
+  第 4 秒  收到   405.3 KB → 3.32 Mbps  · 累计 1.24 MB
+  第 5 秒  收到   415.0 KB → 3.40 Mbps  · 累计 1.64 MB
+  → 卡顿那秒码率明显掉到 240 kbps，肉眼能看出是源慢了
+  → 右下角最终显示：1.64 MB  ·  3.40 Mbps
+  → 单位换算校验：420000 B/s × 8 / 1000 = 3360 kbps = 3.36 Mbps
+
+对应关系：
+  ExitState.key(BACK)      → BootViewModel.onKey 的 BACK 分支
+  activateExit / onExitTap → BootViewModel（0=设置 1=退出）
+  ExitPanel                → ui/ExitPanel.kt（黑底 / 自绘插画 / 两大按钮 / 时间 / 流量）
+  bitrate_kbps / fmt_mb    → PlayerHost 1s 循环 + formatBitrate / formatTrafficMB
+  AnalyticsListener        → player.addAnalyticsListener(onLoadCompleted → bytesLoaded)
+
+刻意没做：不做「再按一次返回退出」的 2 秒计时（照图就是两个大按钮），
+         不做第三个「继续看」按钮（返回键本身就是继续看，另加一行小字写明）。
