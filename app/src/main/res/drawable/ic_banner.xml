@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android TV 桌面 banner 规范 320x180。
+     深底 + 一点暖黄 + 放大的「元」+ 底部一条暖黄进度线（表示开机即播放）。
+     矢量里不写中文文字，避免依赖字体；应用名由系统按 app_name 叠加/显示。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="180dp"
+    android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="#FF0B0E14" android:pathData="M0,0h320v180H0z" />
+    <!-- 一点暖黄 -->
+    <path android:fillColor="#FFFFC24D"
+        android:pathData="M258,36a9,9 0,1 1,0 18a9,9 0,1 1,0 -18z" />
+    <!-- 「元」：上横 -->
+    <path android:fillColor="#FFF2F6FB" android:pathData="M76,52h96v7H76z" />
+    <!-- 「元」：下横 -->
+    <path android:fillColor="#FFF2F6FB" android:pathData="M60,74h128v8H60z" />
+    <!-- 「元」：撇 -->
+    <path android:fillColor="#FFF2F6FB" android:pathData="M108,82h11l-27,54h-14z" />
+    <!-- 「元」：竖弯钩 -->
+    <path android:fillColor="#FFF2F6FB" android:pathData="M136,82h11v43h25v11h-36z" />
+    <!-- 底部暖黄线：开机就在播 -->
+    <path android:fillColor="#FFFFC24D" android:pathData="M60,152h200v4H60z" />
+    <path android:fillColor="#FF5BB4E8" android:pathData="M60,152h64v4H60z" />
+</vector>
