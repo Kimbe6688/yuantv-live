@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 无台标/加载失败时的中性占位：深灰圆角底 + 浅灰电视机轮廓，不抢视觉、与真台标区分明显 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- 圆角底 -->
+    <path
+        android:pathData="M8,6 L40,6 A4,4 0 0 1 44,10 L44,36 A4,4 0 0 1 40,40 L8,40 A4,4 0 0 1 4,36 L4,10 A4,4 0 0 1 8,6 Z"
+        android:fillColor="#33404F" />
+    <!-- 电视机屏幕外框 -->
+    <path
+        android:pathData="M12,15 L36,15 A2,2 0 0 1 38,17 L38,30 A2,2 0 0 1 36,32 L12,32 A2,2 0 0 1 10,30 L10,17 A2,2 0 0 1 12,15 Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#8FA3BA"
+        android:strokeWidth="1.6" />
+    <!-- 天线 -->
+    <path
+        android:pathData="M16,11 L20,15 M32,11 L28,15"
+        android:strokeColor="#8FA3BA"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round" />
+    <!-- 底座 -->
+    <path
+        android:pathData="M19,35 L19,37 L29,37 L29,35"
+        android:fillColor="#00000000"
+        android:strokeColor="#8FA3BA"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round" />
+</vector>
