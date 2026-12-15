@@ -1,0 +1,36 @@
+元TV 0.6.0 · 稳定性四条验证
+==================================================
+
+[1] 刷新保序：新源顺序全打乱，旧编号必须一个不动
+  刷新前: 001 CCTV-1 综合 | 002 北京卫视高清 | 003 湖南卫视 | 004 山西卫视HD
+  刷新后: 001 CCTV-1 综合 | 002 北京卫视高清 | 003 湖南卫视 | 004 山西卫视HD | 005 广东卫视
+  前 4 位编号与名称完全一致: True
+  新台「广东卫视」追加到末尾第 5 位: True
+  北京卫视线路数 2，新地址在前: True
+  → 老人记的「按 2 是北京卫视」没有被后台刷新冲掉
+
+[2] 静默失败：全部源挂掉，旧列表不变且屏幕上零提示
+  旧列表 4 个频道完好: True
+  屏幕提示: 无（只记入诊断页「上次刷新」：0/3 个源成功，保留 4 个旧频道（已静默））
+
+[3] 推错源可撤销：备份只由「人主动换源」更新
+  当前主文件频道数: 1（推错的 1 个）
+  存在上一份成功快照: True
+  撤销后恢复 4 个频道，编号: 001 CCTV-1 综合 | 002 北京卫视高清 | 003 湖南卫视 | 004 山西卫视HD
+  与推送前完全一致: True
+
+[4] 主文件损坏：开机静默从备份恢复，屏幕什么都不说
+  主文件解析失败 → 自动取回 4 个频道: True
+  屏幕上无「文件损坏」字样，画面照常起播
+
+[5] 按键即显：换台不等播放器首帧
+  按下 ↑ 后左下角立刻显示「002  北京卫视高清」，耗时 4 μs（未等 prepare/首帧）
+  2 秒自动收；慢源时老人不会连按跳好几台
+
+对应关系：
+  merge_preserving_order → PlaylistParser.mergePreservingOrder
+  Repo.persist(keep_backup) → FastBootRepository.persist
+  Repo.restore_previous    → BootViewModel.restorePreviousSnapshot（设置页「撤销上一次改动」）
+  load() 的静默回退        → FastBootRepository.cachedSnapshot
+  静默失败                 → BootViewModel.refreshInBackground（去掉 flashNotice）
+  transientLabel           → TvHomeScreen 左下角回响
