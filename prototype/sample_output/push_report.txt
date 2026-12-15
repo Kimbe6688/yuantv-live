@@ -1,0 +1,43 @@
+YuanTV 阶段 C · 手机扫码推送验证
+==============================================
+服务地址  : http://127.0.0.1:35329/?pin=4826（电视端二维码内容）
+PIN 校验  : 所有 POST 必须带对的 PIN
+
+【C1 PIN 错误（同网别人拿到地址也推不进来）】
+  HTTP 401  {'ok': False, 'message': 'PIN 不对，请重新扫电视上的二维码'}
+  列表必须保持为空：OK
+  → 电视当前 0 个频道 / 正在播 （无）
+
+【C2 手机粘贴整份 TXT → 推送进 App】
+  HTTP 200  {'ok': True, 'channels': 5, 'message': '已推送 5 个频道，电视已切换'}
+  关键点：不是给个 URL 让电视自己拉，文本内容直接进内存并落缓存
+  → 电视当前 5 个频道 / 正在播 CCTV-1 综合
+
+  缓存文件已生成：True（下次开机秒开即可读到）
+
+【C3 追加推送（同名频道合并多线路）】
+  HTTP 200  {'ok': True, 'channels': 7, 'message': '已推送 3 个频道，电视已切换'}
+  山西卫视HD 线路数 = 2（应为 2）
+  → 电视当前 7 个频道 / 正在播 CCTV-1 综合
+
+【C4 大文本推送（142 KB / 3000 行）】
+  HTTP 200  {'ok': True, 'channels': 3000, 'message': '已推送 3000 个频道，电视已切换'}
+  验证按 Content-Length 循环读满，粘贴整份源不会被截断
+  → 电视当前 3000 个频道 / 正在播 测试频道0000
+
+【C5 手机页轮询 /status】
+  HTTP 200  {'ok': True, 'channels': 3000, 'current': '测试频道0000', 'autoGroup': False, 'lastPushCount': 3000, 'lastPushLabel': '手机推送 · 替换', 'lastPushAt': 1794987642}
+
+【C6 手机端清空源与缓存】
+  HTTP 200  {'ok': True, 'message': '已清空源与缓存'}
+  → 电视当前 0 个频道 / 正在播 （无）
+
+结论：
+  · 推的是文本内容本身：源不需要公网地址，电视不需要能访问它，也不用重启 App。
+  · 推送成功后 App 立刻解析、原子写入缓存、切到第一个频道播放，与秒开逻辑共用一份快照。
+  · 可替换 / 可追加；追加时按归一化频道名去重，同名频道自动合成多线路。
+  · PIN + 仅局域网监听，别人给的源不会外传到任何第三方服务器。
+  · 与 A/B 不冲突：推完的源默认单列原序，设置里开自动分组即变两列。
+
+Kotlin 端对应：core/LocalConfigServer.kt、core/BootViewModel.kt(acceptPushed)、
+                core/FastBootRepository.kt(persist)、ui/QrBitmap.kt、ui/TvHomeScreen.kt(QrPushPanel)
