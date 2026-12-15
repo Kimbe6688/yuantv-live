@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "province": "auto",
+  "groups": ["本省", "央视", "影院", "4K", "卫视", "其他"],
+  "rules": [
+    {
+      "group": "本省",
+      "pattern": "__PROVINCE__",
+      "priority": 0,
+      "enabled": true,
+      "special": "province",
+      "note": "命中用户省份关键词即归本省。必须排在卫视/影院之前，否则「山西卫视HD」「山西影视HD」会被抢走。"
+    },
+    {
+      "group": "4K",
+      "pattern": "(4K|UHD|超高清|2160[Pp])",
+      "priority": 10,
+      "enabled": true,
+      "note": "截图里 4K 是独立分组，因此优先于央视。若你希望 CCTV-4K 归央视，把本条 priority 改成 25。"
+    },
+    {
+      "group": "央视",
+      "pattern": "(CCTV|央视|中央电视|总台|CGTN)",
+      "priority": 20,
+      "enabled": true
+    },
+    {
+      "group": "卫视",
+      "pattern": "卫视",
+      "priority": 30,
+      "enabled": true
+    },
+    {
+      "group": "影院",
+      "pattern": "(电影|影院|影视|剧场|大片|院线)",
+      "priority": 40,
+      "enabled": true
+    },
+    {
+      "group": "少儿",
+      "pattern": "(少儿|卡通|动漫|动画|宝贝|亲子)",
+      "priority": 50,
+      "enabled": false,
+      "note": "可选分组，默认关闭以完全对齐截图的 6 个分类。"
+    },
+    {
+      "group": "体育",
+      "pattern": "(体育|足球|篮球|赛事|竞技)",
+      "priority": 60,
+      "enabled": false
+    },
+    {
+      "group": "购物",
+      "pattern": "(购物|优购|家有购物|家家购)",
+      "priority": 70,
+      "enabled": false
+    },
+    {
+      "group": "港澳台",
+      "pattern": "(香港|澳门|台湾|翡翠|本港|凤凰|TVB)",
+      "priority": 80,
+      "enabled": false
+    },
+    {
+      "group": "其他",
+      "pattern": ".*",
+      "priority": 999,
+      "enabled": true,
+      "note": "兜底分组，永远保留。"
+    }
+  ]
+}
