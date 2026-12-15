@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>元TV · 局域网控制台</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Segoe UI}
+html,body{
+    background:#f0f4fa;
+    color:#1f2937;
+}
+body{
+    padding:16px;
+}
+.container{max-width:520px;margin:0 auto}
+.header{text-align:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #dbe3ef}
+.header h1{font-size:24px;color:#1d6fe0}
+.header span{font-size:13px;color:#5b6b80}
+.card{background:#ffffff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(29,111,224,.06)}
+.card-title{font-size:16px;margin-bottom:12px;color:#1f2937;font-weight:600;display:flex;align-items:center;gap:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:#f3f7fd;padding:10px;border-radius:8px}
+.label{font-size:12px;color:#6b7a90;margin-bottom:4px}
+.val{font-size:14px;color:#1f2937;word-break:break-all}
+.val.success{color:#1a9c3a}
+.val.fail{color:#e0342c}
+.form-item{margin-bottom:14px}
+label.form-label{display:block;margin-bottom:6px;color:#334155;font-size:14px}
+.input-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+.input-row input{
+    flex:1;
+    width:0;
+    padding:11px 12px;background:#ffffff;border:1px solid #c7d3e4;border-radius:8px;color:#1f2937;font-size:15px
+}
+input:focus{outline:none;border-color:#1d6fe0}
+input::placeholder{text-overflow: ellipsis;color:#9aa8ba;}
+.sub-usage{font-size:13px;color:#1d6fe0;background:#e8f1ff;padding:6px 10px;border-radius:6px;margin:6px 0;}
+.btn-warn{background:#fff2e0;color:#b26a00;border:1px solid #ffd591;}
+.help-tip{
+    background:#e8f1ff;padding:10px;border-radius:8px;margin-bottom:16px;color:#1d6fe0;font-size:13px;line-height:1.5;
+}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+button{padding:11px;border-radius:8px;border:none;font-size:15px;cursor:pointer;font-weight:500}
+.btn-primary{background:#1d6fe0;color:#fff}
+.btn-success{background:#1a9c3a;color:#fff}
+.btn-warning{background:#e08a06;color:#fff}
+.btn-clear{
+    background:#eef2f8;
+    color:#334155;
+    padding:6px 10px;
+    font-size:13px;
+    white-space:nowrap;
+    border:1px solid #c7d3e4;
+}
+.msg{margin-top:12px;padding:10px;border-radius:8px;display:none}
+.msg.ok{background:#e4f7e9;color:#1a9c3a}
+.msg.err{background:#fdeaea;color:#e0342c}
+.tip{margin-top:10px;font-size:12px;color:#7c8aa0;line-height:1.5}
+.check-line{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+.check-line input{
+    width:auto;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>元TV</h1>
+        <span>局域网管理控制台 · 同WiFi下使用</span>
+    </div>
+
+    <!-- 状态看板 -->
+    <div class="card">
+        <div class="card-title">📡 实时状态看板</div>
+        <div class="grid">
+            <div class="item">
+                <div class="label">设备名称</div>
+                <div class="val" id="devName">-</div>
+            </div>
+            <div class="item">
+                <div class="label">软件版本</div>
+                <div class="val" id="ver">-</div>
+            </div>
+            <div class="item">
+                <div class="label">上次订阅结果</div>
+                <div class="val" id="subResult">-</div>
+            </div>
+            <div class="item">
+                <div class="label">生效线路</div>
+                <div class="val" id="line">-</div>
+            </div>
+            <div class="item">
+                <div class="label">频道总数</div>
+                <div class="val" id="chCount">-</div>
+            </div>
+            <div class="item">
+                <div class="label">源生成时间</div>
+                <div class="val" id="srcTime">-</div>
+            </div>
+        </div>
+        <div class="tip">上次更新：<span id="lastTime">-</span> | 运行时长：<span id="upTime">-</span></div>
+    </div>
+
+    <!-- 配置面板 -->
+    <div class="card">
+        <div class="card-title">⚙️ 配置修改</div>
+        <div class="help-tip">💡 提示：输入框留空代表保留原有配置，无需修改的项目不用填写；钉钉Token配置一次长期生效</div>
+
+        <div class="form-item">
+            <label class="form-label">订阅地址（留空不修改，多地址用 || 分隔）</label>
+            <div id="subUsage" class="sub-usage">【当前使用：APP内置默认源】</div>
+            <div class="input-row">
+                <input type="text" id="txtUrl" placeholder="填写自定义订阅地址（多地址用||分隔）">
+                <button type="button" class="btn-clear" onclick="clearTxt()">清空</button>
+            </div>
+            <input type="hidden" id="m3uUrl" value="">
+        </div>
+        <div class="form-item">
+            <label class="form-label">钉钉机器人Token（留空不修改）</label>
+            <div class="input-row">
+                <input type="text" id="dingToken" placeholder="access_token">
+                <button type="button" class="btn-clear" onclick="clearDing()">清空</button>
+            </div>
+        </div>
+
+        <div class="form-item check-line">
+            <input type="checkbox" id="dingSwitch" checked>
+            <label for="dingSwitch">开启钉钉状态上报</label>
+        </div>
+        <div class="btns">
+            <button class="btn-primary" onclick="submitSave()">保存配置</button>
+            <button class="btn-success" onclick="refreshSub()">刷新订阅</button>
+            <button class="btn-warn" onclick="clearSubscription()">清空订阅</button>
+        </div>
+        <div class="btns" style="margin-top:10px">
+            <button class="btn-warning" onclick="testDing()">测试钉钉通知</button>
+        </div>
+        <div id="msg" class="msg"></div>
+        <div class="tip">⚠️ 关闭电视【局域网控制】页面后，控制台服务关闭，本页将无法保存；请保持电视端页面打开。</div>
+    </div>
+</div>
+
+<script>
+let statusTimer;
+
+// 单独清空TXT
+function clearTxt(){
+    document.getElementById("txtUrl").value = "";
+}
+// 单独清空M3U
+function clearM3u(){
+    document.getElementById("m3uUrl").value = "";
+}
+// 单独清空钉钉Token
+function clearDing(){
+    document.getElementById("dingToken").value = "";
+}
+// ★ 清空订阅：二次确认后恢复APP内置默认源（无需验证码）
+async function clearSubscription(){
+    if(!confirm("确定清空自定义订阅、恢复APP内置默认源吗？")) return;
+    try{
+        const ret = await fetch("/clear",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"}).then(r=>r.json())
+        alert(ret.message || "已恢复内置默认源")
+        loadStatus()
+    }catch(e){ alert("操作失败：" + e.message) }
+}
+
+// 加载状态
+async function loadStatus(){
+    try{
+        const res = await fetch("/api/status")
+        const data = await res.json()
+        document.getElementById("devName").innerText = data.deviceName
+        document.getElementById("ver").innerText = data.version
+        document.getElementById("subResult").innerText = data.lastSubResult
+        document.getElementById("subResult").className = "val " + (data.lastSubResult.includes("成功")?"success":"fail")
+        document.getElementById("line").innerText = data.lastUsedLine
+        document.getElementById("chCount").innerText = data.channelTotal
+        document.getElementById("srcTime").innerText = data.sourceBuildTime
+        document.getElementById("lastTime").innerText = data.lastSubTime
+        document.getElementById("upTime").innerText = data.uptime
+        document.getElementById("subUsage").innerText = data.subUsage || ""
+        var subEl = document.getElementById("txtUrl")
+        if (data.subIsDefault) {
+            subEl.value = ""
+            subEl.placeholder = "填写自定义订阅地址（多地址用||分隔）"
+        } else {
+            subEl.value = data.subUrlValue || ""
+            subEl.placeholder = "填写自定义订阅地址（多地址用||分隔）"
+        }
+        document.getElementById("dingToken").placeholder = data.currentDingToken || "暂无配置"
+        document.getElementById("dingSwitch").checked = data.dingNotifyEnable
+    }catch(e){
+        console.log("状态拉取失败",e)
+    }
+}
+// 保存配置
+async function submitSave(){
+    const msgDom = document.getElementById("msg")
+    const data = {
+        txtUrl:document.getElementById("txtUrl").value,
+        m3uUrl:document.getElementById("m3uUrl").value,
+        dingToken:document.getElementById("dingToken").value,
+        dingNotifyEnable:document.getElementById("dingSwitch").checked
+    }
+    msgDom.style.display="none"
+    try{
+        const ret = await fetch("/api/saveConfig",{
+            method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)
+        }).then(r=>r.json())
+        msgDom.style.display="block"
+        if(ret.code===0){
+            msgDom.className="msg ok"
+            msgDom.innerText=ret.msg
+            loadStatus()
+        }else{
+            msgDom.className="msg err"
+            msgDom.innerText=ret.msg
+        }
+    }catch(e){
+        msgDom.style.display="block"
+        msgDom.className="msg err"
+        msgDom.innerText="请求失败，检查电视端控制台是否开启"
+    }
+}
+// 刷新订阅【增加确认弹窗】
+async function refreshSub(){
+    const msgDom = document.getElementById("msg")
+    if(!confirm("确定要触发电视端刷新订阅吗？")){
+        return;
+    }
+    msgDom.style.display="none"
+    try{
+        const ret = await fetch("/api/refresh",{
+            method:"POST",headers:{"Content-Type":"application/json"},body:"{}"
+        }).then(r=>r.json())
+        msgDom.style.display="block"
+        if(ret.code===0){
+            msgDom.className="msg ok"
+            msgDom.innerText=ret.msg
+            setTimeout(loadStatus,1500)
+        }else{
+            msgDom.className="msg err"
+            msgDom.innerText=ret.msg
+        }
+    }catch(e){
+        msgDom.style.display="block"
+        msgDom.className="msg err"
+        msgDom.innerText="请求失败"
+    }
+}
+// 测试钉钉
+async function testDing(){
+    const msgDom = document.getElementById("msg")
+    if(!confirm("确定发送钉钉测试通知？")){
+        return;
+    }
+    msgDom.style.display="none"
+    try{
+        const ret = await fetch("/api/testDing",{
+            method:"POST",headers:{"Content-Type":"application/json"},body:"{}"
+        }).then(r=>r.json())
+        msgDom.style.display="block"
+        if(ret.code===0){
+            msgDom.className="msg ok"
+            msgDom.innerText=ret.msg
+        }else{
+            msgDom.className="msg err"
+            msgDom.innerText=ret.msg
+        }
+    }catch(e){
+        msgDom.style.display="block"
+        msgDom.className="msg err"
+        msgDom.innerText="请求失败"
+    }
+}
+// 页面加载自动拉取，3s轮询
+loadStatus()
+statusTimer = setInterval(loadStatus,3000)
+window.onunload = ()=>clearInterval(statusTimer)
+</script>
+</body>
+</html>
