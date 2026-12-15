@@ -1,0 +1,40 @@
+元TV 0.6.2 · 显示时间 / 显示速度开关验证
+====================================================
+
+[1] 默认（两个开关都关）：参照图里那两行不该出现
+  show_clock=False  show_bitrate=False
+  播放全屏  → （屏幕上什么都不加）
+  退出确认页 → （屏幕上什么都不加）
+  ✅ 默认不显示: True
+  → 上一版 0.6.1 把时间和码率写死在退出页里，这里是理解偏了
+
+[2] 四种开关组合（退出确认页）
+  时间=关 速度=关  → （屏幕上什么都不加）
+  时间=开 速度=关  → 右上[15:19:45]
+  时间=关 速度=开  → 右下[3.36 Mbps  ·  1.56 MB]
+  时间=开 速度=开  → 右上[15:19:45] + 右下[3.36 Mbps  ·  1.56 MB]
+
+[3] 打开之后：播放全屏也有，浮层打开时不挡面板
+  overlay=NONE      → 右上[15:19:45] + 右下[3.36 Mbps  ·  1.56 MB]
+  overlay=EXIT      → 右上[15:19:45] + 右下[3.36 Mbps  ·  1.56 MB]
+  overlay=CHANNELS  → （屏幕上什么都不加）
+  overlay=SETTINGS  → （屏幕上什么都不加）
+  ✅ 设置页里 HUD 隐藏，不会压住面板: True
+
+[4] 开关是持久化的：关掉再重进 App 仍然关着
+  重进后 show_clock=False show_bitrate=False
+  ✅ 与上次退出时的值一致: True
+
+[5] 诊断页不受开关影响
+  诊断页「码率」那一行是它自己的内容，一直显示；
+  这两个开关只管「要不要往日常画面 / 退出页上加两行小字」。
+
+对应关系：
+  Settings.toggle_*        → SettingsStore.showClock / showBitrate
+  hud() 的 overlay 判定     → TvHomeScreen 里 if (overlay == NONE || EXIT)
+  clock / rate 两行        → ui/ClockBitrateHud.kt
+  设置页第 5 / 6 行        → settingsRows「显示时间」「显示速度」
+  手机配置页两个 checkbox  → LocalConfigServer /settings + /status 回显
+
+刻意没做：不做第三个开关、不做「自动隐藏」计时、不把码率塞进底部信息条。
+         开关全关时，日常屏幕上仍然一句 slogan、一行多余信息都没有。
