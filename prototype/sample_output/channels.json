@@ -1,0 +1,249 @@
+{
+  "format": "txt",
+  "province": "山西",
+  "provinceRanking": [
+    {
+      "name": "山西",
+      "hits": 7
+    },
+    {
+      "name": "湖南",
+      "hits": 1
+    },
+    {
+      "name": "浙江",
+      "hits": 1
+    },
+    {
+      "name": "北京",
+      "hits": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "本省",
+      "channels": [
+        {
+          "name": "山西卫视HD",
+          "clean": "山西卫视",
+          "urls": [
+            "http://demo.local/live/sx1.m3u8",
+            "http://demo.local/live/sx1_bak.ts"
+          ],
+          "hint": "",
+          "group": "本省",
+          "matchedBy": "province"
+        },
+        {
+          "name": "山西黄河HD",
+          "clean": "山西黄河",
+          "urls": [
+            "http://demo.local/live/sxhh.m3u8"
+          ],
+          "hint": "",
+          "group": "本省",
+          "matchedBy": "province"
+        },
+        {
+          "name": "山西经济与法",
+          "clean": "山西经济与法",
+          "urls": [
+            "http://demo.local/live/sxjj.m3u8"
+          ],
+          "hint": "",
+          "group": "本省",
+          "matchedBy": "province"
+        },
+        {
+          "name": "山西影视HD",
+          "clean": "山西",
+          "urls": [
+            "http://demo.local/live/sxys.m3u8"
+          ],
+          "hint": "",
+          "group": "本省",
+          "matchedBy": "province"
+        },
+        {
+          "name": "山西社会与法",
+          "clean": "山西社会与法",
+          "urls": [
+            "http://demo.local/live/sxsh.m3u8"
+          ],
+          "hint": "",
+          "group": "本省",
+          "matchedBy": "province"
+        },
+        {
+          "name": "山西文体生活",
+          "clean": "山西文体生活",
+          "urls": [
+            "http://demo.local/live/sxwt.m3u8"
+          ],
+          "hint": "",
+          "group": "本省",
+          "matchedBy": "province"
+        },
+        {
+          "name": "优购物",
+          "clean": "优购物",
+          "urls": [
+            "http://demo.local/live/shopping.m3u8"
+          ],
+          "hint": "",
+          "group": "本省",
+          "matchedBy": "override"
+        }
+      ]
+    },
+    {
+      "name": "央视",
+      "channels": [
+        {
+          "name": "CCTV-1 综合",
+          "clean": "CCTV 1",
+          "urls": [
+            "http://demo.local/live/cctv1.m3u8"
+          ],
+          "hint": "",
+          "group": "央视",
+          "matchedBy": "rule:央视"
+        },
+        {
+          "name": "CCTV-5 体育",
+          "clean": "CCTV 5",
+          "urls": [
+            "http://demo.local/live/cctv5.m3u8",
+            "http://demo.local/live/cctv5_bak.m3u8"
+          ],
+          "hint": "",
+          "group": "央视",
+          "matchedBy": "rule:央视"
+        },
+        {
+          "name": "CCTV-6 电影",
+          "clean": "CCTV 6 电影",
+          "urls": [
+            "http://demo.local/live/cctv6.m3u8"
+          ],
+          "hint": "",
+          "group": "央视",
+          "matchedBy": "rule:央视"
+        }
+      ]
+    },
+    {
+      "name": "影院",
+      "channels": [
+        {
+          "name": "CHC 高清电影",
+          "clean": "CHC 电影",
+          "urls": [
+            "http://demo.local/live/chc.m3u8"
+          ],
+          "hint": "",
+          "group": "影院",
+          "matchedBy": "rule:影院"
+        },
+        {
+          "name": "家庭影院",
+          "clean": "家庭影院",
+          "urls": [
+            "http://demo.local/live/cinema.m3u8"
+          ],
+          "hint": "",
+          "group": "影院",
+          "matchedBy": "rule:影院"
+        }
+      ]
+    },
+    {
+      "name": "4K",
+      "channels": [
+        {
+          "name": "CCTV-4K 超高清",
+          "clean": "CCTV 4K 超",
+          "urls": [
+            "http://demo.local/live/cctv4k.m3u8"
+          ],
+          "hint": "",
+          "group": "4K",
+          "matchedBy": "rule:4K"
+        },
+        {
+          "name": "4K 超高清测试",
+          "clean": "4K 超 测试",
+          "urls": [
+            "http://demo.local/live/4ktest.m3u8"
+          ],
+          "hint": "",
+          "group": "4K",
+          "matchedBy": "rule:4K"
+        }
+      ]
+    },
+    {
+      "name": "卫视",
+      "channels": [
+        {
+          "name": "湖南卫视HD",
+          "clean": "湖南卫视",
+          "urls": [
+            "http://demo.local/live/hunan.m3u8"
+          ],
+          "hint": "",
+          "group": "卫视",
+          "matchedBy": "rule:卫视"
+        },
+        {
+          "name": "浙江卫视",
+          "clean": "浙江卫视",
+          "urls": [
+            "http://demo.local/live/zj.m3u8"
+          ],
+          "hint": "",
+          "group": "卫视",
+          "matchedBy": "rule:卫视"
+        },
+        {
+          "name": "北京卫视",
+          "clean": "北京卫视",
+          "urls": [
+            "http://demo.local/live/bj.m3u8"
+          ],
+          "hint": "",
+          "group": "卫视",
+          "matchedBy": "rule:卫视"
+        }
+      ]
+    },
+    {
+      "name": "其他",
+      "channels": [
+        {
+          "name": "未知频道A",
+          "clean": "未知 A",
+          "urls": [
+            "http://demo.local/live/x1.m3u8"
+          ],
+          "hint": "",
+          "group": "其他",
+          "matchedBy": "rule:其他"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "rawLines": 19,
+    "channels": 18,
+    "byGroup": {
+      "本省": 7,
+      "央视": 3,
+      "影院": 2,
+      "4K": 2,
+      "卫视": 3,
+      "其他": 1
+    },
+    "fallback": 1
+  }
+}
