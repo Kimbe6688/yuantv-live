@@ -1,0 +1,19 @@
+山西卫视HD,http://demo.local/live/sx1.m3u8
+CCTV-1 综合,http://demo.local/live/cctv1.m3u8
+CCTV-5 体育,http://demo.local/live/cctv5.m3u8#http://demo.local/live/cctv5_bak.m3u8
+湖南卫视HD,http://demo.local/live/hunan.m3u8
+山西黄河HD,http://demo.local/live/sxhh.m3u8
+CHC 高清电影,http://demo.local/live/chc.m3u8
+山西经济与法,http://demo.local/live/sxjj.m3u8
+CCTV-4K 超高清,http://demo.local/live/cctv4k.m3u8
+山西影视HD,http://demo.local/live/sxys.m3u8
+浙江卫视,http://demo.local/live/zj.m3u8
+山西社会与法,http://demo.local/live/sxsh.m3u8
+家庭影院,http://demo.local/live/cinema.m3u8
+山西文体生活,http://demo.local/live/sxwt.m3u8
+北京卫视,http://demo.local/live/bj.m3u8
+4K 超高清测试,http://demo.local/live/4ktest.m3u8
+优购物,http://demo.local/live/shopping.m3u8
+CCTV-6 电影,http://demo.local/live/cctv6.m3u8
+山西卫视HD,http://demo.local/live/sx1_bak.ts
+未知频道A,http://demo.local/live/x1.m3u8
