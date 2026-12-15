@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ★ 启动流程统一蓝色体系（系统Splash + 自研检测页同色，无跳变） -->
+    <color name="splash_blue_bg">#FF0A3A78</color>
+</resources>
