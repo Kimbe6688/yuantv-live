@@ -1,0 +1,21 @@
+# 本地 Android SDK 路径（每台机器不同，绝不入库）
+local.properties
+
+# 编译产物
+*.apk
+app/build/
+build/
+.gradle/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE / 系统
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# 注意：app/yuantv-debug.keystore 故意保留在仓库中——
+# 签名固定、每次云编译/覆盖装不丢配置，这是本项目既定设计（自用签名）。
