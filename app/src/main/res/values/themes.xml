@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.YuanTV" parent="android:style/Theme.DeviceDefault.NoActionBar.Fullscreen">
+        <!-- ★ 系统Splash：蓝色背景 + 居中白色「元TV」图形Logo（无图标/无文字/无进度条） -->
+        <item name="android:windowBackground">@color/splash_blue_bg</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_blue_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/logo_yuan_white</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:keepScreenOn">true</item>
+    </style>
+</resources>
